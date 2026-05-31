@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Override built-in dark variant → class-based instead of prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+}
+
+/* ─── Light tokens ─────────────────────────────────────────── */
+:root {
+  --bg:          #e8e8e8;
+  --card:        #ffffff;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --ink:         #0f0f0f;
+  --muted:       #6b7280;
+  --subtle:      #f3f4f6;
+  --divider:     #f0f0f0;
+  --nav-bg:      rgba(255, 255, 255, 0.88);
+  --nav-border:  rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Dark tokens ──────────────────────────────────────────── */
+.dark {
+  --bg:          #111111;
+  --card:        #1c1c1e;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --ink:         #f0f0f0;
+  --muted:       #9ca3af;
+  --subtle:      #2a2a2c;
+  --divider:     #2a2a2c;
+  --nav-bg:      rgba(28, 28, 30, 0.92);
+  --nav-border:  rgba(255, 255, 255, 0.09);
+}
+
+/* ─── Base ──────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── Card ──────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 24px rgba(0, 0, 0, 0.04);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ─── Floating navbar ───────────────────────────────────────── */
+.nav-pill {
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ─── Row hover ─────────────────────────────────────────────── */
+.project-row {
+  transition: background 0.15s ease, transform 0.18s ease;
+}
+.project-row:hover {
+  background: var(--subtle);
+  transform: translateX(3px);
+}
+
+/* ─── Ghost button ──────────────────────────────────────────── */
+.btn-ghost { transition: background 0.15s ease; }
+.btn-ghost:hover { background: var(--subtle); }
+
+/* ─── Divider colour ────────────────────────────────────────── */
+.section-divider { background: var(--divider); }
+
+/* ─── Scroll-reveal ─────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity  0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typewriter-cursor { animation: blink 1s step-end infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb { background: #444; }
