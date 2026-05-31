@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   keywords: ["Full Stack Developer", "React", "Next.js", "Laravel", "Balaji Gunasekaran"],
   authors: [{ name: "Balaji Gunasekaran" }],
   icons: {
-    icon: "/bala-avatar.png",
-    shortcut: "/bala-avatar.png",
-    apple: "/bala-avatar.png",
+    icon: "/favicon-32x32.png",
+    shortcut: "/favicon-32x32.png",
+    apple: "/favicon-32x32.png",
   },
   openGraph: {
     title: "Balaji Gunasekaran — Full Stack Developer",
